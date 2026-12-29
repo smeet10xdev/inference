@@ -2,7 +2,15 @@
 
 Interview-prep notes grounded in what we actually ran in this folder:
 Qwen3.5-9B on Apple Silicon (M3 Pro, 18 GB) with vllm-mlx and MLX safetensors,
-plus the equivalent Ollama `qwen3.5:9b` GGUF artifact.
+plus the Ollama `qwen3.5:9b` artifact.
+
+> **Update 2026-12-29:** on this Mac's Ollama 0.40.26, `qwen3.5:9b` is **not**
+> GGUF `Q4_K_M`; `ollama show` reports safetensors / `nvfp4` / MLX runner
+> (7.6 GB, `runner=mlx`). The Q2 and Q6 GGUF `Q4_K_M` walkthroughs below remain
+> useful background for GGUF artifacts, but the per-file Ollama numbers in the
+> bullets and Q6 describe the earlier GGUF manifest, not the installed tag
+> today. Measured vllm-mlx vs Ollama TTFT/ITL with GuideLLM is in
+> [EP_2_INFERENCE_101.md](EP_2_INFERENCE_101.md).
 
 Order starts with Q, K, V and the KV cache - the heart of how an LLM works -
 then works outward to quantization, memory, prefill/decode, and serving.

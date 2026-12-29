@@ -14,6 +14,8 @@ macOS 26.6.1). It contains:
 | `.dockerignore` | keeps `.venv/` (~700 MB) out of the Docker build context |
 | `server.log` | log from the verified run |
 | `INFERENCE_101.md` | interview-style Q&A grounded in this setup, with pinned code references |
+| `EP_2_INFERENCE_101.md` | installing GuideLLM and measuring TTFT/ITL for vllm-mlx vs Ollama on this Mac |
+| `ep2-results/` | GuideLLM JSON/CSV reports and console logs behind the EP 2 numbers |
 | `vllm-mlx-src/` | vllm-mlx `v0.7.0` source clone, git submodule pinned to `b3aa7e0` (grep-able copy of the installed package) |
 
 ## Run it again
@@ -45,7 +47,7 @@ thinking separated into `reasoning` instead of left in `content`.
 
 | Name | Format / source | Used by |
 |---|---|---|
-| `qwen3.5:9b` (Ollama tag, no hyphen) | Q4_K_M GGUF + vision projector, 7.6 GB, already pulled in Ollama here | Ollama only; vllm-mlx cannot load it |
+| `qwen3.5:9b` (Ollama tag, no hyphen) | Ollama's safetensors/MLX build on this Mac (`nvfp4` quantization, `runner=mlx` with Ollama 0.40.26), 7.6 GB, already pulled in Ollama here (not GGUF `Q4_K_M` as earlier notes said - see `EP_2_INFERENCE_101.md`) | Ollama only; vllm-mlx cannot load Ollama's blob layout directly |
 | `mlx-community/Qwen3.5-9B-4bit` | MLX 4-bit safetensors, ~5.6 GB, `Qwen3_5ForConditionalGeneration` | vllm-mlx (what we run) |
 | `Qwen/Qwen3.5-9B` | original HF bf16 weights, ~18 GB | upstream vLLM on a GPU |
 

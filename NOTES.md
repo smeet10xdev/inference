@@ -29,6 +29,11 @@ You cannot point `llama.cpp` or `vllm` (GPU) at them.
 
 ## 2. What Ollama does with `qwen3.5:9b`
 
+> **Update 2026-12-29:** Ollama 0.40.26 here reports `qwen3.5:9b` as
+> safetensors / `nvfp4` with its MLX runner (`runner=mlx`, 7.6 GB), not GGUF
+> `Q4_K_M`. The GGUF description below matches the earlier registry manifest,
+> not what is installed and measured in `EP_2_INFERENCE_101.md` today.
+
 - Ollama's registry serves a GGUF-style artifact: from the tag page, the language
   model is `arch qwen35`, 8.95B params, `Q4_K_M` quantization (~6.6 GB) plus a
   `clip` vision projector (456M params, BF16, ~0.9 GB).
