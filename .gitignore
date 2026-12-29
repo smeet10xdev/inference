@@ -1,0 +1,10 @@
+# Local virtualenv (Python 3.12, ~1.5 GB) - recreate with uv/pip
+.venv/
+
+# Python / macOS noise
+__pycache__/
+*.pyc
+.DS_Store
+
+# Runtime leftovers
+server.pid

@@ -1,0 +1,3 @@
+[submodule "vllm-mlx-src"]
+	path = vllm-mlx-src
+	url = https://github.com/waybarrios/vllm-mlx.git

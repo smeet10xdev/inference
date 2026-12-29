@@ -1,0 +1,78 @@
+INFO:vllm_mlx.utils.download:Downloading model mlx-community/Qwen3.5-9B-4bit (attempt 1/3, timeout=300s)
+INFO:httpx2:HTTP Request: GET https://huggingface.co/api/models/mlx-community/Qwen3.5-9B-4bit/revision/main "HTTP/1.1 200 OK"
+============================================================
+SECURITY CONFIGURATION
+============================================================
+  Authentication: DISABLED - Use --api-key to enable
+  Rate limiting: DISABLED - Use --rate-limit to enable
+  Request timeout: 300.0s
+  Metrics: DISABLED - Use --enable-metrics to expose /metrics
+  Remote code loading: DISABLED (default)
+  Idle auto-unload: DISABLED
+  Tool calling: Use --enable-auto-tool-choice to enable
+  Reasoning: Use --reasoning-parser to enable
+  Audio upload limit: 25 MiB, TTS input limit: 4096 chars
+============================================================
+Fetching 11 files:   0%|          | 0/11 [00:00<?, ?it/s]Fetching 11 files: 100%|██████████| 11/11 [00:00<00:00, 2756.77it/s]
+INFO:vllm_mlx.utils.download:Model downloaded successfully to /Users/smeetkothari/.cache/huggingface/hub/models--mlx-community--Qwen3.5-9B-4bit/snapshots/8b2b98c00a6b4d291155e4890773ca8f769aee53
+INFO:vllm_mlx.cli:Model route: MLLM (source=config)
+INFO:vllm_mlx.server:Force MLLM mode enabled via --mllm flag
+INFO:vllm_mlx.server:Loading model with SimpleEngine: mlx-community/Qwen3.5-9B-4bit
+INFO:vllm_mlx.models.mllm:Loading MLLM: /Users/smeetkothari/.cache/huggingface/hub/models--mlx-community--Qwen3.5-9B-4bit/snapshots/8b2b98c00a6b4d291155e4890773ca8f769aee53
+INFO:vllm_mlx.models.mllm:MLLM loaded successfully: /Users/smeetkothari/.cache/huggingface/hub/models--mlx-community--Qwen3.5-9B-4bit/snapshots/8b2b98c00a6b4d291155e4890773ca8f769aee53
+INFO:vllm_mlx.models.mllm:Native video pipeline enabled (temporal 3D conv + M-RoPE)
+INFO:vllm_mlx.text_model_from_vlm:Transferred 927 weight arrays from vlm language_model
+INFO:vllm_mlx.text_model_from_vlm:TextModel built without MTP
+INFO:vllm_mlx.engine.simple:Text route stop tokens: [248046]
+INFO:vllm_mlx.engine.simple:MLLM text routing: text-only -> mlx_lm TextModel (MTP=False), media -> mlx_vlm
+INFO:vllm_mlx.engine.simple:SimpleEngine loaded: mlx-community/Qwen3.5-9B-4bit (MLLM=True, routing=per-request)
+INFO:vllm_mlx.server:MLLM model loaded (simple mode): mlx-community/Qwen3.5-9B-4bit
+INFO:vllm_mlx.server:Default max tokens: 32768
+INFO:vllm_mlx.server:Max request tokens: 32768
+INFO:     Started server process [49132]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:8000 (Press CTRL+C to quit)
+Loading model: mlx-community/Qwen3.5-9B-4bit
+Default max tokens: 32768
+Max request tokens: 32768
+Mode: Simple (maximum throughput)
+Starting server at http://127.0.0.1:8000
+INFO:     127.0.0.1:50785 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50786 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50809 - "GET /health HTTP/1.1" 200 OK
+WARNING:vllm_mlx.server:SECURITY WARNING: Server running without API key authentication. Anyone can access the API. Use --api-key to enable authentication.
+INFO:     127.0.0.1:50809 - "GET /v1/models HTTP/1.1" 200 OK
+INFO:vllm_mlx.server:[REQUEST] POST /v1/completions stream=False max_tokens=64 temp=0.8 top_p=0.95 top_k=None min_p=None presence_penalty=None repetition_penalty=None prompt_chars=97 prompt_preview=Hello, my name is
+INFO:vllm_mlx.server:Completion: 22 prompt + 256 completion tokens in 10.86s (23.6 tok/s)
+INFO:     127.0.0.1:50811 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:vllm_mlx.server:[REQUEST] POST /v1/chat/completions stream=False model='mlx-community/Qwen3.5-9B-4bit' max_tokens=64 temp=0.8 top_p=0.95 top_k=None min_p=None presence_penalty=None repetition_penalty=None msgs=1 roles=['user'] total_chars=17 tools=0 response_format=None
+INFO:vllm_mlx.server:[REQUEST] last user message preview: Hello, my name is
+INFO:vllm_mlx.engine.simple:Text-only request → LLM path (MTP=False)
+INFO:vllm_mlx.server:Chat completion: 33 tokens in 1.39s (23.7 tok/s)
+INFO:     127.0.0.1:50813 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:vllm_mlx.server:[REQUEST] POST /v1/chat/completions stream=False model='mlx-community/Qwen3.5-9B-4bit' max_tokens=64 temp=0.8 top_p=0.95 top_k=None min_p=None presence_penalty=None repetition_penalty=None msgs=1 roles=['user'] total_chars=37 tools=0 response_format=None
+INFO:vllm_mlx.server:[REQUEST] last user message preview: The president of the United States is
+INFO:vllm_mlx.engine.simple:Text-only request → LLM path (MTP=False)
+INFO:vllm_mlx.server:Chat completion: 58 tokens in 2.38s (24.4 tok/s)
+INFO:     127.0.0.1:50813 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:vllm_mlx.server:[REQUEST] POST /v1/chat/completions stream=False model='mlx-community/Qwen3.5-9B-4bit' max_tokens=64 temp=0.8 top_p=0.95 top_k=None min_p=None presence_penalty=None repetition_penalty=None msgs=1 roles=['user'] total_chars=24 tools=0 response_format=None
+INFO:vllm_mlx.server:[REQUEST] last user message preview: The capital of France is
+INFO:vllm_mlx.engine.simple:Text-only request → LLM path (MTP=False)
+INFO:vllm_mlx.server:Chat completion: 60 tokens in 2.37s (25.3 tok/s)
+INFO:     127.0.0.1:50813 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:vllm_mlx.server:[REQUEST] POST /v1/chat/completions stream=False model='mlx-community/Qwen3.5-9B-4bit' max_tokens=64 temp=0.8 top_p=0.95 top_k=None min_p=None presence_penalty=None repetition_penalty=None msgs=1 roles=['user'] total_chars=19 tools=0 response_format=None
+INFO:vllm_mlx.server:[REQUEST] last user message preview: The future of AI is
+INFO:vllm_mlx.engine.simple:Text-only request → LLM path (MTP=False)
+INFO:vllm_mlx.server:Chat completion: 64 tokens in 2.50s (25.6 tok/s)
+INFO:     127.0.0.1:50813 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50821 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50821 - "GET /v1/models HTTP/1.1" 200 OK
+INFO:     Shutting down
+INFO:     Waiting for application shutdown.
+INFO:vllm_mlx.engine.simple:SimpleEngine stopped
+INFO:vllm_mlx.server:Engine stopped
+INFO:     Application shutdown complete.
+INFO:     Finished server process [49132]
+/Users/smeetkothari/.local/share/uv/python/cpython-3.12-macos-aarch64-none/lib/python3.12/multiprocessing/resource_tracker.py:279: UserWarning: resource_tracker: There appear to be 1 leaked semaphore objects to clean up at shutdown
+  warnings.warn('resource_tracker: There appear to be %d '

@@ -1,0 +1,36 @@
+# Client container for the Apple Silicon setup in this folder.
+#
+# Why only the client? On macOS, Docker runs Linux containers inside a VM with
+# no Metal GPU passthrough, so MLX / vllm-mlx cannot run accelerated in a
+# container here. Keep `vllm-mlx serve ...` running natively on the Mac (as in
+# README.md) and run this client container against it through
+# host.docker.internal:8000.
+#
+# Build:
+#   docker build -f Dockerfile.client -t qwen35-vllm-client .
+# Run (start the native vllm-mlx server first):
+#   docker run --rm qwen35-vllm-client
+#   docker run --rm qwen35-vllm-client python basic_chat_vllm_mlx.py
+#
+# Uses uv instead of pip. Base image ships Python 3.12 and uv.
+
+FROM ghcr.io/astral-sh/uv:python3.12-bookworm-slim
+
+ENV PYTHONDONTWRITEBYTECODE=1 \
+    PYTHONUNBUFFERED=1 \
+    UV_COMPILE_BYTECODE=1 \
+    UV_LINK_MODE=copy
+
+WORKDIR /app
+
+# --system installs into the image's Python, no venv needed inside the container.
+RUN uv pip install --system --no-cache openai==3.76.1
+
+COPY basic_vllm_mlx.py basic_chat_vllm_mlx.py ./
+
+# Docker Desktop on macOS resolves host.docker.internal to the Mac host.
+# On Linux Docker Engine add: --add-host=host.docker.internal:host-gateway
+ENV OPENAI_BASE_URL=http://host.docker.internal:8000/v1 \
+    MODEL=mlx-community/Qwen3.5-9B-4bit
+
+CMD ["python", "basic_vllm_mlx.py"]

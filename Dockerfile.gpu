@@ -1,0 +1,44 @@
+# Real upstream vLLM 0.36.0 + basic.py (Qwen3.5-9B) for Linux + NVIDIA GPU.
+#
+# This is NOT runnable with GPU on Docker Desktop for macOS: containers there
+# are Linux VMs with no CUDA/NVIDIA GPU. Use this on a Linux GPU host/cloud VM
+# with the NVIDIA Container Toolkit installed.
+#
+# Requirements:
+#   - NVIDIA GPU with >= 24 GB VRAM (Qwen3.5-9B bf16 weights alone are ~18 GB)
+#   - NVIDIA driver new enough for CUDA 13.2 (the CUDA build vLLM 0.36.0 uses)
+#   - NVIDIA Container Toolkit (for `docker run --gpus all`)
+#
+# Uses uv instead of pip (same as vLLM's own official image does internally).
+#
+# Build:
+#   docker build -f Dockerfile.gpu -t qwen35-vllm-gpu .
+# Run:
+#   docker run --rm --gpus all \
+#     -v "$HOME/.cache/huggingface:/cache/huggingface" \
+#     qwen35-vllm-gpu
+#
+# Prefer the vendor-built image? This does the same without uv:
+#   FROM vllm/vllm-openai:v0.36.0   # and copy upstream_basic_qwen35.py in
+
+FROM python:3.14-slim-bookworm
+
+COPY --from=ghcr.io/astral-sh/uv:0.10.9 /uv /uvx /bin/
+
+ENV PYTHONDONTWRITEBYTECODE=1 \
+    PYTHONUNBUFFERED=1 \
+    UV_COMPILE_BYTECODE=1 \
+    UV_LINK_MODE=copy \
+    VIRTUAL_ENV=/opt/venv \
+    PATH="/opt/venv/bin:$PATH" \
+    HF_HOME=/cache/huggingface
+
+# uv creates the venv and installs vLLM 0.36.0 (pulls its own CUDA-enabled torch).
+RUN uv venv /opt/venv \
+ && uv pip install --python /opt/venv/bin/python --no-cache vllm==0.36.0
+
+WORKDIR /app
+COPY upstream_basic_qwen35.py ./
+
+VOLUME ["/cache/huggingface"]
+CMD ["python", "/app/upstream_basic_qwen35.py"]
