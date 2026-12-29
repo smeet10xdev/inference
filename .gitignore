@@ -8,3 +8,10 @@ __pycache__/
 
 # Runtime leftovers
 server.pid
+
+# Consolidated sibling projects (own repo / local env, kept out of this repo)
+turbo-fieldfare/
+litellm/.venv/
+
+# LiteLLM local config (copy from litellm/example.config.yaml)
+litellm/config.yaml

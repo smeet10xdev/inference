@@ -1,0 +1,19 @@
+# Example LiteLLM gateway config -- copy to config.yaml and replace dummy values.
+#   cp example.config.yaml config.yaml
+# config.yaml is gitignored; this example is safe to commit.
+# Only one backend model should be running at a time.
+model_list:
+  - model_name: gemma-4-26b-a4b-it
+    litellm_params:
+      model: openai/gemma-4-26b-a4b-it
+      api_base: http://127.0.0.1:10000/v1
+      api_key: sk-dummy-turbo-key
+
+  - model_name: qwen3.5-9b
+    litellm_params:
+      model: openai/mlx-community/Qwen3.5-9B-4bit
+      api_base: http://127.0.0.1:8000/v1
+      api_key: sk-dummy-vllm-key
+
+litellm_settings:
+  set_verbose: false

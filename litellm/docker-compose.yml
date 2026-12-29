@@ -1,0 +1,38 @@
+version: "3.8"
+
+services:
+  db:
+    image: docker.io/library/postgres:16
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: litellm
+      POSTGRES_USER: litellm
+      POSTGRES_PASSWORD: dbpassword9090
+    volumes:
+      - postgres-data:/var/lib/postgresql/data
+    ports:
+      - "5444:5432"
+
+  litellm:
+    image: ghcr.io/berriai/litellm:latest
+    restart: unless-stopped
+    depends_on:
+      - db
+    environment:
+      - OPENAI_API_KEY=sk-1234          # placeholder, works loopback
+      - LITELLM_MASTER_KEY=sk-1234      # required for admin UI, optional
+      - DATABASE_URL=postgresql://litellm:dbpassword9090@db:5432/litellm
+      - LITELLM_SKIP_DB=false           # ensure proxy uses the db container
+      - TURBO_API_BASE=http://host.docker.internal:10000/v1   # Podman on macOS: use host.containers.internal
+      - VLLM_API_BASE=http://host.docker.internal:8000/v1
+      - TURBO_API_KEY=sk-local
+      - VLLM_API_KEY=sk-local
+    volumes:
+      - ./config.yaml:/app/config.yaml
+    ports:
+      - "4000:4000"
+    command: >
+      --config /app/config.yaml
+
+volumes:
+  postgres-data:

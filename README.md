@@ -1,3 +1,41 @@
+# Unified local inference — LiteLLM + TurboFieldfare + vLLM-MLX
+
+One folder, three pieces, one OpenAI-compatible gateway. Everything lives under
+`~/0210x/inference/`:
+
+| Path | What it is | Port |
+|---|---|---|
+| `litellm/` | LiteLLM proxy + Postgres (optional container mode) — the single entry point for clients | `4000` |
+| `turbo-fieldfare/` | TurboFieldfare (Swift/Metal), Gemma 4 26B-A4B-IT, model in `turbo-fieldfare/scratch/gemma4.gturbo` | `10000` |
+| `.` (this folder's root) | vLLM-MLX, Qwen3.5-9B-4bit (`basic_*_vllm_mlx.py`, `.venv`) | `8000` |
+| `scripts/` | `start-turbo.sh`, `start-vllm.sh`, `start-litellm.sh`, `check.sh` | — |
+
+Run **one model backend at a time** (memory + TurboFieldfare's one-model rule);
+the launchers refuse to start a second model process:
+
+```bash
+cd ~/0210x/inference
+scripts/start-turbo.sh        # terminal 1a: Gemma 4 26B-A4B-IT  -> :10000
+# or
+scripts/start-vllm.sh         # terminal 1b: Qwen3.5-9B-4bit    -> :8000
+scripts/start-litellm.sh      # terminal 2:  LiteLLM gateway   -> :4000
+scripts/check.sh              # health of backends + gateway, and its model list
+
+curl http://127.0.0.1:4000/v1/chat/completions \
+  -H 'Content-Type: application/json' \
+  -d '{"model":"gemma-4-26b-a4b-it","messages":[{"role":"user","content":"Reply with exactly READY."}],"temperature":0,"max_completion_tokens":16}'
+# or model "qwen3.5-9b" when the vLLM-MLX backend is the one running
+```
+
+LiteLLM routing is configured in `litellm/config.yaml` (backend URLs come from
+`TURBO_API_BASE` / `VLLM_API_BASE`, defaulting to `127.0.0.1` for the native
+setup). `litellm/docker-compose.yml` (Podman/Docker + Postgres) remains as the
+optional containerized gateway; set its `*_API_BASE` to `host.docker.internal`
+(or `host.containers.internal` under Podman). `litellm/LOCAL_GEMMA_26B.md` is
+the earlier TurboFieldfare+LiteLLM write-up; this section supersedes its paths.
+
+---
+
 # Qwen3.5-9B via vllm-mlx on Apple Silicon, plus the vLLM `basic.py` example
 
 This folder is a working local setup on this Mac (Apple M3 Pro, 18 GB unified memory,
@@ -23,7 +61,7 @@ macOS 26.6.1). It contains:
 Terminal 1 - serve the model (first start takes a moment to load from cache):
 
 ```bash
-cd ~/qwen35-vllm-demo
+cd ~/0210x/inference
 source .venv/bin/activate
 vllm-mlx serve mlx-community/Qwen3.5-9B-4bit --host 127.0.0.1 --port 8000
 ```
@@ -33,7 +71,7 @@ Wait for `{"status":"healthy","model_loaded":true,...}` at http://127.0.0.1:8000
 Terminal 2 - the `basic.py`-equivalent script:
 
 ```bash
-cd ~/qwen35-vllm-demo
+cd ~/0210x/inference
 .venv/bin/python basic_vllm_mlx.py
 # or, for clean chat answers:
 .venv/bin/python basic_chat_vllm_mlx.py
@@ -91,14 +129,14 @@ all), so the useful split is: MLX server native on the Mac, app clients in Docke
 Terminal 1 - native server as usual:
 
 ```bash
-cd ~/qwen35-vllm-demo
+cd ~/0210x/inference
 .venv/bin/vllm-mlx serve mlx-community/Qwen3.5-9B-4bit --host 127.0.0.1 --port 8000
 ```
 
 Terminal 2 - build and run the container (uv-based, `openai==3.76.1`):
 
 ```bash
-cd ~/qwen35-vllm-demo
+cd ~/0210x/inference
 docker build -f Dockerfile.client -t qwen35-vllm-client .
 docker run --rm qwen35-vllm-client                              # basic_vllm_mlx.py
 docker run --rm qwen35-vllm-client python basic_chat_vllm_mlx.py
